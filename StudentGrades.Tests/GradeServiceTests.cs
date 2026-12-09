@@ -64,4 +64,41 @@ public class GradeServiceTests
 
         Assert.That(result, Is.EqualTo(expected));
     }
+
+    //dopulnitelno
+    [Test]
+    public void CalculateAverage_Null()
+    {
+        Assert.Throws<ArgumentNullException>(() => service.CalculateAverage(null));
+    }
+
+    [Test]
+    public void CalculateAverage_Empty()
+    {
+        Assert.Throws<ArgumentException>(() => service.CalculateAverage(new int[0]));
+    }
+
+    [Test]
+    public void GetHighestGrade_Null()
+    {
+        Assert.Throws<ArgumentNullException>(() => service.GetHighestGrade(null));
+    }
+
+    [Test]
+    public void GetHighestGrade_Empty()
+    {
+        Assert.Throws<ArgumentException>(() => service.GetHighestGrade(new int[0]));
+    }
+
+    [Test]
+    public void CountExcellent_Null()
+    {
+        Assert.Throws<ArgumentNullException>(() => service.CountExcellent(null));
+    }
+
+    [Test]
+    public void CountExcellent_Empty()
+    {
+        Assert.That(service.CountExcellent(new int[0]), Is.EqualTo(0));
+    }
 }
